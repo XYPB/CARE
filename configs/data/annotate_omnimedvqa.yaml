@@ -1,0 +1,17 @@
+operation: annotate_masks
+input: data/OmniMedVQA/QA_information/Open-access/omnimedvqa_train_4k.jsonl
+output: data/processed/omnimedvqa_with_masks.jsonl
+# Raw OmniMedVQA rows use Images/... paths inside the dataset directory. The
+# annotated output is rebased to OmniMedVQA/Images/... under the shared root.
+source_image_root: data/OmniMedVQA/
+image_root: data/
+models:
+  entity:
+    model: care-entity-proposal
+    base_url: http://localhost:8001/v1
+    api_key_env: CARE_API_KEY
+  segmenter:
+    checkpoint: checkpoints/care-segmenter.pth
+    device: cuda
+    threshold: 0.5
+    output_dir: data/processed/masks/omnimedvqa

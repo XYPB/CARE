@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "care-medical"
+version = "0.1.0"
+description = "CARE: evidence-grounded agentic medical visual reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND MIT AND BSD-2-Clause"
+license-files = ["LICENSE", "third_party/licenses/*.txt", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["PyYAML>=6.0", "numpy>=1.26", "Pillow>=10.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+openai = ["openai>=1.86"]
+
+[project.scripts]
+care = "care.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["gpu: requires CUDA and local model artifacts"]

@@ -1,0 +1,29 @@
+stage: entity_dapo
+task_type: roi_proposal_tool
+model:
+  name_or_path: OpenGVLab/InternVL3-2B-Instruct
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+data:
+  path: data/processed/entity_train.jsonl
+  image_root: data/
+training:
+  num_generations: 8
+  beta: 0.0
+  epsilon_low: 0.2
+  epsilon_high: 0.28
+  learning_rate: 1.0e-5
+  per_device_batch_size: 8
+  gradient_accumulation_steps: 2
+  global_batch_size: 64
+  max_steps: 1200
+  max_completion_length: 2048
+  seed: 42
+  rewards: [sentence_similarity_entity, format, length, repetition]
+runtime:
+  gpus: 4
+output_dir: outputs/entity-dapo
+logging:
+  wandb: false
+

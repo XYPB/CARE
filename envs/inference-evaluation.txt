@@ -1,0 +1,14 @@
+torch==2.7.0
+torchvision==0.22.0
+transformers==4.52.4
+vllm==0.9.1
+openai==1.86.0
+peft==0.15.2
+numpy==2.1.2
+Pillow==11.0.0
+scipy==1.15.3
+scikit-learn==1.6.1
+PyYAML==6.0.2
+albumentations==1.4.24
+opencv-python-headless==4.11.0.86
+

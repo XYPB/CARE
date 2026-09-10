@@ -1,0 +1,18 @@
+stage: segmenter
+model:
+  sam_checkpoint: checkpoints/sam-med2d_b.pth
+data:
+  path: data/SA-Med2D/raw/MeCoVQA/SAMed2Dv1/
+training:
+  learning_rate: 8.0e-5
+  weight_decay: 0.1
+  epochs: 30
+  per_device_batch_size: 64
+  gradient_accumulation_steps: 1
+  global_batch_size: 64
+runtime:
+  gpus: 1
+output_dir: outputs/segmenter
+logging:
+  wandb: false
+

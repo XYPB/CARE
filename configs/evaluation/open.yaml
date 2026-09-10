@@ -1,0 +1,9 @@
+task: open
+predictions: outputs/care-flow.jsonl
+prediction_field: final_answer
+answer_field: answer
+output: outputs/metrics/care-flow-open.json
+judge:
+  model: gpt-4o
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY

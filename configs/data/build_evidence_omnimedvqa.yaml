@@ -1,0 +1,6 @@
+operation: build_evidence
+input: data/processed/omnimedvqa_with_masks.jsonl
+output: data/processed/omnimedvqa_all_views.jsonl
+image_root: data/
+mask_threshold: 70
+evidence_modes: [global, mask, zoom]

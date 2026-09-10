@@ -1,0 +1,9 @@
+operation: build_evidence
+input: data/processed/slake_with_masks.jsonl
+output: data/processed/slake_all_views.jsonl
+image_root: data/
+mask_threshold: 70
+evidence_modes: [global, mask, zoom]
+# The audited archive contains one blank target (id 1623). Never create a
+# training row without supervision; report and skip it instead.
+missing_answer_policy: skip

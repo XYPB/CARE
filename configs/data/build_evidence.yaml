@@ -1,0 +1,7 @@
+# Backward-compatible alias for the VQA-RAD evidence build.
+operation: build_evidence
+input: data/processed/vqa_rad_with_masks.jsonl
+output: data/processed/vqa_rad_all_views.jsonl
+image_root: data/
+mask_threshold: 70
+evidence_modes: [global, mask, zoom]

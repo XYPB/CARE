@@ -1,0 +1,7 @@
+operation: normalize_vqa
+input: data/SLAKE/slake_test.jsonl
+output: data/evaluation/slake.jsonl
+source_image_root: data/
+image_root: data/
+validate_images: true
+split: test

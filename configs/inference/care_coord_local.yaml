@@ -1,0 +1,24 @@
+mode: coord-local
+input: data/evaluation/vqa_rad.jsonl
+image_root: data/
+output: outputs/care-coord-local.jsonl
+work_dir: outputs/evidence
+mask_filter_threshold: 70
+models:
+  entity:
+    model: care-entity-proposal
+    base_url: http://localhost:8001/v1
+    api_key_env: CARE_API_KEY
+  segmenter:
+    checkpoint: checkpoints/care-segmenter.pth
+    device: cuda
+    threshold: 0.5
+    output_dir: outputs/masks
+  egvqa:
+    model: care-egvqa
+    base_url: http://localhost:8002/v1
+    api_key_env: CARE_API_KEY
+  coordinator:
+    model: care-local-coordinator
+    base_url: http://localhost:8005/v1
+    api_key_env: CARE_API_KEY

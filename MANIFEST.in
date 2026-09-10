@@ -1,0 +1,12 @@
+include LICENSE
+include README.md
+include CITATION.cff
+include PROVENANCE.md
+include SECURITY.md
+include THIRD_PARTY_NOTICES.md
+recursive-include configs *
+recursive-include docs *
+recursive-include envs *
+recursive-include scripts *
+recursive-include third_party *
+global-exclude *.py[cod]

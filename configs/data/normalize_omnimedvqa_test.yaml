@@ -1,0 +1,7 @@
+operation: normalize_vqa
+input: data/OmniMedVQA/QA_information/Open-access/omnimedvqa_test_3k.jsonl
+output: data/evaluation/omnimedvqa.jsonl
+source_image_root: data/OmniMedVQA/
+image_root: data/
+validate_images: true
+split: test

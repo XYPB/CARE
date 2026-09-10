@@ -1,0 +1,20 @@
+{
+  "care_egvqa_vqa_rad": {
+    "root": "data/",
+    "annotation": "data/processed/vqa_rad_all_views.jsonl",
+    "data_augment": false,
+    "repeat_time": 2
+  },
+  "care_egvqa_slake": {
+    "root": "data/",
+    "annotation": "data/processed/slake_all_views.jsonl",
+    "data_augment": false,
+    "repeat_time": 1
+  },
+  "care_egvqa_omnimedvqa": {
+    "root": "data/",
+    "annotation": "data/processed/omnimedvqa_all_views.jsonl",
+    "data_augment": false,
+    "repeat_time": 1
+  }
+}

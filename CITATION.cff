@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the CARE paper."
+title: "CARE: Towards Clinical Accountability in Multi-Modal Medical Reasoning with an Evidence-Grounded Agentic Framework"
+authors:
+  - family-names: "Du"
+    given-names: "Yuexi"
+  - family-names: "Wang"
+    given-names: "Jinglu"
+  - family-names: "Liu"
+    given-names: "Shujie"
+  - family-names: "Dvornek"
+    given-names: "Nicha C."
+  - family-names: "Lu"
+    given-names: "Yan"
+date-released: "2026-09-10"
+license: "Apache-2.0"
+url: "https://arxiv.org/abs/2603.01607"
+repository-code: "https://github.com/XYPB/CARE"
+preferred-citation:
+  type: conference-paper
+  title: "CARE: Towards Clinical Accountability in Multi-Modal Medical Reasoning with an Evidence-Grounded Agentic Framework"
+  authors:
+    - family-names: "Du"
+      given-names: "Yuexi"
+    - family-names: "Wang"
+      given-names: "Jinglu"
+    - family-names: "Liu"
+      given-names: "Shujie"
+    - family-names: "Dvornek"
+      given-names: "Nicha C."
+    - family-names: "Lu"
+      given-names: "Yan"
+  year: 2026
+  conference:
+    name: "International Conference on Learning Representations"

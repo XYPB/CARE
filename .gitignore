@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+/data/
+checkpoints/
+outputs/
+runs/
+wandb/
+*.log
+
+
+# Model weights and checkpoint bundles are not part of the source release.
+*.safetensors
+*.bin
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.tgz
+*.zip

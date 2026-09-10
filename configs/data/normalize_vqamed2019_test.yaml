@@ -1,0 +1,7 @@
+operation: normalize_vqa
+input: data/ImageCLEF-2019/VQAMed2019Test/VQAMed2019_Test_Questions_w_Ref_Answers.jsonl
+output: data/evaluation/vqamed2019.jsonl
+source_image_root: data/
+image_root: data/
+validate_images: true
+split: test

@@ -1,0 +1,25 @@
+stage: egvqa_sft
+model:
+  name_or_path: OpenGVLab/InternVL3-8B-Instruct
+  lora_rank: 16
+  lora_alpha: 32
+data:
+  meta_path: configs/data/egvqa_sft_meta.json
+  training_datasets: [OmniMedVQA, SLAKE, VQA-RAD]
+  evidence_modes: [global, mask, zoom]
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.05
+  warmup_ratio: 0.03
+  epochs: 1
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  global_batch_size: 64
+  max_sequence_length: 16384
+  seed: 42
+runtime:
+  gpus: 4
+output_dir: outputs/egvqa-sft-8b
+logging:
+  wandb: false
+

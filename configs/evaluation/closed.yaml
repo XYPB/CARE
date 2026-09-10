@@ -1,0 +1,6 @@
+task: closed
+predictions: outputs/care-flow.jsonl
+prediction_field: final_answer
+answer_field: answer
+output: outputs/metrics/care-flow-closed.json
+
