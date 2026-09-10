@@ -19,7 +19,7 @@ CARE answers medical visual questions through three specialist stages: question-
 | Inference | OpenAI-compatible endpoints for the entity and EG-VQA models, local SA-Med2D, majority vote, GPT-5 coordination, and a separately labeled local selector |
 | Evaluation | Closed-answer accuracy, GPT-4o open-answer judging, and baseline adapters |
 
-This release contains source code only. Pretrained CARE weights are not available at this time, and source datasets are not included. See [docs/ARTIFACTS.md](docs/ARTIFACTS.md) for the expected local artifact layout and [docs/INSTALL.md](docs/INSTALL.md) for dependencies. The training commands below can be used to produce local checkpoints.
+This release contains source code and [prepared JSONL annotations](annotations/README.md). Pretrained CARE weights are not available at this time. Dataset images are obtained separately from their original providers. See [docs/ARTIFACTS.md](docs/ARTIFACTS.md) for the expected local artifact layout and [docs/INSTALL.md](docs/INSTALL.md) for dependencies. The training commands below can be used to produce local checkpoints.
 
 ## Install
 
@@ -36,12 +36,18 @@ Training and inference use different framework versions. Create the task-specifi
 
 ## Prepare data
 
-Raw training archives should extract to these paths:
+The repository includes the prepared VQA train/test annotations (including the
+exact OmniMedVQA 4k/3k subsets) and historical entity-training annotations.
+[annotations/README.md](annotations/README.md) lists the original image sources,
+exact image-directory mappings, record counts, and checksums.
 
-```text
-data/VQA_RAD/vqa_rad_train.jsonl
-data/SLAKE/slake_train.jsonl
-data/OmniMedVQA/QA_information/Open-access/omnimedvqa_train_4k.jsonl
+Download and link the original images as described there, then validate every
+image reference and install the annotations at the paths used by the configs:
+
+```bash
+python scripts/prepare_annotations.py
+# Or select only the datasets you have downloaded:
+python scripts/prepare_annotations.py --dataset vqa_rad slake
 ```
 
 The release includes an explicit mask-annotation stage. It calls the entity endpoint, runs the local segmenter, records each mask confidence, then builds global, mask, and zoom rows for every source row with a non-empty answer. The canonical SLAKE config reports and skips the one blank-answer row in the audited archive.
@@ -71,13 +77,21 @@ care data prepare --config configs/data/normalize_vqamed2019_test.yaml
 
 These commands preserve the reference answer and evaluation method, and fail if any referenced image is missing. OmniMedVQA's `Images/...` paths are rebased to `OmniMedVQA/Images/...` under `data/`.
 
-Entity-proposal supervision is synthesized separately from SA-Med-20M metadata:
+The historical entity-training JSONL can be installed after linking its
+SA-Med2D-20M images. Read its [quality notes](annotations/README.md#preserved-data-quality-findings)
+before training; the snapshot is preserved without filtering.
+
+```bash
+python scripts/prepare_annotations.py --dataset entity
+```
+
+Alternatively, synthesize fresh entity-proposal supervision from SA-Med-20M metadata:
 
 ```bash
 care data prepare --config configs/data/entity_synthesis.yaml
 ```
 
-The exact schemas, audited archive names, record counts, and safe extraction commands are in [docs/DATA.md](docs/DATA.md).
+The exact schemas, record counts, and data-quality notes are in [docs/DATA.md](docs/DATA.md).
 
 ## Train
 

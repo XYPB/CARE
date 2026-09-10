@@ -35,11 +35,11 @@ The manuscript takes precedence over stale or contradictory development launcher
 
 ## Audited artifact deviations
 
-The complete local train/evaluation archives were scanned after the initial release audit. The retained builder had a cross-row mode-token state leak, one SLAKE training target is blank, 68 entity-supervision rows exceed five actions, and the supplied VQA-RAD/OmniMedVQA splits contain image overlap. The release does not reproduce these defects:
+The complete local train/evaluation archives were scanned after the initial release audit. The retained builder had a cross-row mode-token state leak, one SLAKE training target is blank, 44 entity-supervision rows exceed five actions and 24 lack a usable entity prompt, and the supplied VQA-RAD/OmniMedVQA splits contain image overlap. The released annotation snapshots preserve the source rows and document these findings. The current preparation code addresses the builder and newly synthesized supervision as follows:
 
 - evidence tokens are derived per row and requested/effective modes are stored separately;
 - blank evidence-training targets fail by default, with the known SLAKE row explicitly skipped by its canonical config;
-- public entity synthesis caps supervision at five entities; and
+- public entity synthesis caps supervision at five entities.
 
 ## Verification
 

@@ -4,6 +4,7 @@ include CITATION.cff
 include PROVENANCE.md
 include SECURITY.md
 include THIRD_PARTY_NOTICES.md
+recursive-include annotations *.json *.jsonl *.md
 recursive-include configs *
 recursive-include docs *
 recursive-include envs *

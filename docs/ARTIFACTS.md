@@ -1,17 +1,18 @@
 # Artifact manifest
 
-This release contains source code only. Pretrained CARE weights are not available
-at this time. Datasets and model checkpoints are not distributed with this
-repository. The paths below describe artifacts supplied or trained locally.
+This release contains source code and [prepared JSONL annotations](../annotations/README.md).
+Pretrained CARE weights are not available at this time. Dataset images and model
+checkpoints are not distributed. Annotation checksums and runtime destinations
+are recorded in [annotations/manifest.json](../annotations/manifest.json).
 
 | Artifact | Expected location | License status | URL/revision/checksum status |
 |---|---|---|---|
 | SA-Med-20M metadata and images | `data/SA-Med2D/` or configured equivalent | Pending source terms | Pending |
-| Entity RFT train/test JSONL | `data/processed/entity_{train,test}.jsonl` | Derived-artifact review pending | Pending |
-| VQA-RAD raw train/test | `data/VQA_RAD/` | Pending source terms | Pending |
-| SLAKE raw train/test | `data/SLAKE/` | Pending source terms | Pending |
-| OmniMedVQA raw train/test | `data/OmniMedVQA/` | Pending source terms | Pending |
-| VQA-Med-2019 test | `data/ImageCLEF-2019/VQAMed2019Test/` | Pending source terms; evaluation only | Pending |
+| Entity RFT train JSONL | `data/processed/entity_train.jsonl` | Historical CARE supervision; source dataset terms apply | Included in `annotations/entity/train.jsonl`; see quality notes |
+| VQA-RAD raw train/test annotations | `data/VQA_RAD/` | Source dataset terms apply; images obtained separately | Included in `annotations/vqa_rad/`; manifest records checksums |
+| SLAKE raw train/test annotations | `data/SLAKE/` | Source dataset terms apply; images obtained separately | Included in `annotations/slake/`; manifest records checksums |
+| OmniMedVQA raw train/test annotations | `data/OmniMedVQA/` | Source dataset terms apply; images obtained separately | Included in `annotations/omnimedvqa/`; manifest records checksums |
+| VQA-Med-2019 test annotations | `data/ImageCLEF-2019/VQAMed2019Test/` | Source dataset terms apply; images obtained separately | Included in `annotations/vqamed2019/`; manifest records checksums |
 | Entity-category mapping | `data/MeCoVQA/entity_category.json` | Derived-artifact review pending | Pending; set `CARE_ENTITY_CATEGORY_PATH` |
 | BioClinicalBERT | Hugging Face cache at runtime | MIT; model is not redistributed here | Revision `d5892b39a4adaed74b92212a44081509db72f87b`; URL pending |
 | SA-Med2D initialization | `checkpoints/sam-med2d_b.pth` | Not distributed | Not planned for the current release; required only to retrain the CARE segmenter |

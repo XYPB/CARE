@@ -2,9 +2,22 @@
 
 CARE uses UTF-8 JSONL. Paths in generated JSONL files are relative to `image_root` unless they are absolute. `source_image_root` may differ while normalizing or annotating a source archive; the canonical output root is `data/`.
 
-## Audited local artifacts
+## Released prepared annotations
 
-The linked training directory was inspected without adding data to the release. These files were used by the retained launchers:
+The prepared source JSONL files are included in [`annotations/`](../annotations/README.md).
+Use its original-dataset download links and image-directory mappings, then run
+`python scripts/prepare_annotations.py` to validate image paths and install the
+VQA annotations. The optional `--dataset entity` installs the historical entity
+supervision. Record counts and SHA-256 checksums are in
+[`annotations/manifest.json`](../annotations/manifest.json).
+
+This removes the need to obtain the local archives listed below. The historical
+mask/zoom annotations are not required: CARE rebuilds its evidence views locally.
+Images and pretrained CARE weights are not included.
+
+## Source archive provenance
+
+The following source artifacts supplied the released annotation snapshots and the earlier release audit. These files were used by the retained launchers:
 
 | Purpose | Archive or file | Records |
 |---|---|---:|
@@ -27,13 +40,16 @@ The data link is local evidence for this audit, not permission to redistribute t
 
 - SLAKE train row `1623` has an empty answer in both the raw and processed archives. `build_evidence` rejects empty targets by default; the canonical SLAKE config reports and skips this row.
 - The retained mask/zoom builder leaked a fallback `<Global>` mode token into later rows. Consequently, all 21,356 final DAPO rows are labeled `<Global>`, including 3,174 rows whose auxiliary image is actually a mask and 3,174 whose auxiliary image is actually a zoom. The public builder derives the token independently for every row and records requested and effective modes separately.
-- The retained entity file has 68 of 10,000 rows with more than five ground-truth actions (up to nine). Public entity synthesis enforces the paper's one-to-five contract.
+- The released entity snapshot has 44 of 10,000 rows with more than five ground-truth actions (up to nine), and 24 rows without a usable entity prompt. This corrects the earlier summary that grouped all 68 cases as over-five rows. The snapshot is unchanged; public entity synthesis enforces the paper's one-to-five contract for newly generated supervision.
 - The supplied source splits inherit image overlap: VQA-RAD has 202 train/test images in common and one exact duplicated image-question-answer example; OmniMedVQA has 19 images in common. CARE does not resplit source datasets, so comparisons with the paper use these supplied splits.
 - Full archive-member scans found no absolute or parent-traversal paths, no missing referenced images, no duplicate row IDs within a split, and no prompt/image-count mismatch in the processed final archives.
 
 These findings describe the inspected local artifacts; they are not permission to redistribute them or silently alter benchmark splits.
 
-## Inspect and extract archives
+## Optional: use retained source archives
+
+The public annotation setup above is the normal path. These extraction commands
+are for users who already have the original CARE preparation archives.
 
 List an archive before extracting it:
 

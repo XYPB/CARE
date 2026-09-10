@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT_SUFFIXES = {".py", ".yaml", ".yml", ".json", ".toml", ".md", ".txt", ".sh", ".cff"}
+TEXT_SUFFIXES = {".py", ".yaml", ".yml", ".json", ".jsonl", ".toml", ".md", ".txt", ".sh", ".cff"}
 FORBIDDEN = {
     "absolute workspace path": re.compile(r"(?<![A-Za-z0-9._-])/(?:home|mnt|data)/[A-Za-z0-9._-]+/"),
     "developer username": re.compile(r"\b(?:xypb|duyx2)\b", re.I),
