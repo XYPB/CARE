@@ -19,7 +19,22 @@ CARE answers medical visual questions through three specialist stages: question-
 | Inference | OpenAI-compatible endpoints for the entity and EG-VQA models, local SA-Med2D, majority vote, GPT-5 coordination, and a separately labeled local selector |
 | Evaluation | Closed-answer accuracy, GPT-4o open-answer judging, and baseline adapters |
 
-This release contains source code and [prepared JSONL annotations](annotations/README.md). Pretrained CARE weights are not available at this time. Dataset images are obtained separately from their original providers. See [docs/ARTIFACTS.md](docs/ARTIFACTS.md) for the expected local artifact layout and [docs/INSTALL.md](docs/INSTALL.md) for dependencies. The training commands below can be used to produce local checkpoints.
+This release contains source code, [prepared JSONL annotations](annotations/README.md), and the pretrained CARE checkpoints linked below. Dataset images are obtained separately from their original providers. See [docs/ARTIFACTS.md](docs/ARTIFACTS.md) for the expected local artifact layout and [docs/INSTALL.md](docs/INSTALL.md) for dependencies.
+
+## Model checkpoints
+
+Download the final trained CARE checkpoints from Google Drive:
+
+| Component | Backbone | Download |
+|---|---|---|
+| Entity proposal | InternVL3-2B | [Google Drive](https://drive.google.com/file/d/14JePvr1iP8pjTFoZ4WjCOUUDDfCb10Ud/view?usp=sharing) |
+| Segmentation | SA-Med2D | [Google Drive](https://drive.google.com/file/d/1gEfSVa-l7nUYKMPMiMPd0bdgvvtPU4RK/view?usp=sharing) |
+| Evidence-grounded VQA | InternVL3-2B | [Google Drive](https://drive.google.com/file/d/131mxTqhOIKMtbrWs6nr7LEq8EziEKu-T/view?usp=sharing) |
+| Evidence-grounded VQA (**best-performing version**) | InternVL3-8B | [Google Drive](https://drive.google.com/file/d/1QX3qtpF3e5423-oI_fs_PZ6u1baPcrRw/view?usp=sharing) |
+
+The InternVL checkpoints are merged models ready for serving. Follow the
+[inference instructions](#run-inference-and-evaluation) below to use them.
+SFT intermediates and the local clue-selection ablation are not part of this release.
 
 ## Install
 
@@ -136,10 +151,17 @@ vllm serve outputs/egvqa-dapo-8b-merged \
   --trust-remote-code --limit-mm-per-prompt 'image=8'
 ```
 
-The serving commands above use locally trained and merged checkpoints. Set
-`models.segmenter.checkpoint` in the inference config to your trained SA-Med2D checkpoint
-(or place it at the default `checkpoints/care-segmenter.pth`). Keep the served model
-names `care-entity-proposal` and `care-egvqa` consistent with the inference configs.
+The serving commands above use locally trained and merged checkpoints. To use the
+[released checkpoints](#model-checkpoints), extract the entity-proposal archive to
+`checkpoints/care-entity-proposal/` and the 8B EG-VQA archive to
+`checkpoints/care-egvqa-8b/`, then replace the two `outputs/...` arguments above
+with those directories. The released InternVL models do not need another LoRA merge.
+For the 2B EG-VQA variant, use `checkpoints/care-egvqa-2b/` instead.
+
+Place the downloaded `last_sam_entity_new_prompt.pth` at
+`checkpoints/care-segmenter.pth`, or set `models.segmenter.checkpoint` to its
+location. Keep the served model names `care-entity-proposal` and `care-egvqa`
+consistent with the inference configs.
 
 Run the fixed workflow or a coordinator in another shell:
 

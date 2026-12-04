@@ -120,8 +120,9 @@ and evaluation-normalization commands in the [main README](../README.md#prepare-
 The final `*_all_views.jsonl` files and their mask/crop images are generated locally
 by those commands; historical mask/zoom archives are not needed.
 
-Mask annotation still requires a trained entity proposer and CARE segmenter.
-Pretrained CARE weights are not available, so train these components locally.
+Mask annotation requires a trained entity proposer and CARE segmenter. Download
+these components from the [released CARE checkpoints](../README.md#model-checkpoints)
+or train them locally.
 Installing `entity/train.jsonl` supplies the existing synthetic entity supervision;
 `configs/data/entity_synthesis.yaml` is an alternative for generating new supervision
 with GPT-4o and SA-Med2D metadata. Segmenter training also needs the upstream

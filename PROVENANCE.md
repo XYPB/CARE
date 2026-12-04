@@ -21,6 +21,6 @@ The SA-Med2D vendor removes machine-specific paths, makes W&B optional, reads th
 
 The vendored COCO evaluation helpers retain the COCO API's BSD-2-Clause notice. BioClinicalBERT is fetched at runtime rather than redistributed and is listed separately in the artifact inventory. All new orchestration, schema, evidence, evaluation, configuration, and release-check code is under Apache-2.0. Original license texts and the component mapping remain in `third_party/licenses/` and `THIRD_PARTY_NOTICES.md`.
 
-The source code is published at [XYPB/CARE](https://github.com/XYPB/CARE). Prepared annotation snapshots and their checksums are in `annotations/`; original images and model checkpoints are not distributed.
+The source code is published at [XYPB/CARE](https://github.com/XYPB/CARE). Prepared annotation snapshots and their checksums are in `annotations/`. Pretrained CARE checkpoints are available through the links in the [README](README.md#model-checkpoints); original dataset images are obtained separately from their providers.
 
 See [docs/AUDIT.md](docs/AUDIT.md) for the paper-versus-code decisions made during release review.
